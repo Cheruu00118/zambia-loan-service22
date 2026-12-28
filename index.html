@@ -1,0 +1,244 @@
+here
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zambia Loan Service</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f8f5;
+    color: #222;
+}
+
+header {
+    background: #00843d;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+nav {
+    background: white;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: #00843d;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.hero {
+    background: #00843d;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h2 {
+    font-size: 30px;
+}
+
+.hero p {
+    font-size: 17px;
+}
+
+button {
+    background: #ffcc00;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #222;
+}
+
+.container {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.result {
+    background: #e8f5e9;
+    padding: 15px;
+    border-radius: 6px;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+.notice {
+    background: #fff4d6;
+    padding: 15px;
+    border-left: 4px solid #e0a800;
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+footer {
+    background: #006b32;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Zambia Loan Service</h1>
+    <p>Loan Information and Calculator</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#calculator">Loan Calculator</a>
+    <a href="#about">About Us</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Welcome to Zambia Loan Service</h2>
+    <p>Explore loan information and calculate estimated repayments.</p>
+    <button onclick="showPage('calculator')">Apply Now</button>
+</section>
+
+<div class="container">
+
+    <section class="card">
+        <h2>Independent Service Notice</h2>
+        <div class="notice">
+            Zambia Loan Service is an independent information service.
+            It is not an official MTN Zambia website and is not affiliated
+            with or authorized by MTN. Loan approval and disbursement
+            are determined solely by the relevant licensed lender.
+        </div>
+    </section>
+
+    <section class="card hidden" id="calculator">
+        <h2>Loan Calculator</h2>
+
+        <label>Loan Amount (ZMW)</label>
+        <input type="number" id="amount" placeholder="Enter loan amount">
+
+        <label>Interest Rate (%)</label>
+        <input type="number" id="interest" placeholder="Enter interest rate">
+
+        <label>Repayment Period (Months)</label>
+        <select id="months">
+            <option value="1">1 Month</option>
+            <option value="2">2 Months</option>
+            <option value="3">3 Months</option>
+            <option value="6">6 Months</option>
+            <option value="12">12 Months</option>
+        </select>
+
+        <button onclick="calculateLoan()">Calculate</button>
+
+        <div class="result hidden" id="result"></div>
+
+        <p style="font-size:13px;color:#666;">
+            This is an illustrative estimate, not a loan offer.
+            Actual charges and repayment terms depend on the lender.
+        </p>
+    </section>
+
+    <section class="card" id="about">
+        <h2>About Us</h2>
+        <p>
+            Zambia Loan Service provides general loan information
+            and tools to help users understand estimated loan repayments.
+        </p>
+        <p>
+            We encourage customers to verify lenders, loan terms
+            and applicable charges before applying.
+        </p>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 Zambia Loan Service</p>
+    <p>Independent Loan Information Service</p>
+</footer>
+
+<script>
+function showPage(page) {
+    if (page === "calculator") {
+        document.getElementById("calculator")
+            .classList.remove("hidden");
+
+        document.getElementById("calculator")
+            .scrollIntoView({behavior: "smooth"});
+    }
+}
+
+function calculateLoan() {
+    const amount = Number(document.getElementById("amount").value);
+    const interest = Number(document.getElementById("interest").value);
+    const months = Number(document.getElementById("months").value);
+
+    if (amount <= 0 || interest < 0 || months <= 0 ||
+        !Number.isFinite(amount) || !Number.isFinite(interest)) {
+        alert("Please enter valid loan details.");
+        return;
+    }
+
+    const totalInterest = amount * (interest / 100) * months;
+    const total = amount + totalInterest;
+    const monthly = total / months;
+
+    const result = document.getElementById("result");
+
+    result.innerHTML =
+        "<strong>Estimated Loan Details</strong><br>" +
+        "Loan Amount: ZMW " + amount.toFixed(2) + "<br>" +
+        "Total Interest: ZMW " + totalInterest.toFixed(2) + "<br>" +
+        "Total Repayment: ZMW " + total.toFixed(2) + "<br>" +
+        "Monthly Repayment: ZMW " + monthly.toFixed(2);
+
+    result.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
